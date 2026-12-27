@@ -7,6 +7,7 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 CV_DIR = "cv"  # Directory where the CV LaTeX files are located
 CV_SOURCE = "santini_cv.tex"  # Full CV
 CV_SOURCE_SHORT = "santini_cv_short.tex"  # Same document minus the long-form sections
+CV_SOURCE_SHORTEST = "santini_cv_shortest.tex"
 
 def latex_env():
     """
@@ -49,11 +50,23 @@ def main():
     parser.add_argument(
         "--short",
         action="store_true",
-        help="Build the short CV (drops contributed talks and the complete "
-             "publication list), producing resume_cv_short.pdf"
+        help="Build the short CV (drops contributed talks)"
+             ", producing resume_cv_short.pdf"
     )
+    parser.add_argument(
+        "--shortest",
+        action="store_true",
+        help="Build the shortest CV (drops contributed talks and the complete "
+             "publication list), producing resume_cv_shortest.pdf"
+    )
+
     args = parser.parse_args()
-    source = CV_SOURCE_SHORT if args.short else CV_SOURCE
+    if args.shortest:
+        source = CV_SOURCE_SHORTEST
+    elif args.short:
+        source = CV_SOURCE_SHORT
+    else:
+        source = CV_SOURCE
 
     # Ensure we are in the script's directory (assuming script is in parsed root)
     script_dir = os.path.dirname(os.path.abspath(__file__))

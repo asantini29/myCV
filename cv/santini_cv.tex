@@ -60,10 +60,15 @@
 % Long-form sections: included by default and dropped from the short CV, i.e.
 % when \shortcv is defined before \documentclass (see resume_cv_short.tex,
 % built by `python build_cv.py --short`)
-\ifdefined\shortcv\else
+\ifdefined\shortestcv\else
+ \ifdefined\shortcv\else
   \input{cv-sections/conferences-contributed.tex}
   % \newpage
+  \fi
   \input{cv-sections/publications.tex}
+  \ifdefined\shortcv\else
+    \newpage
+  \fi
 \fi
 %
 \input{cv-sections/outreach.tex}

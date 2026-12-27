@@ -100,8 +100,8 @@ def render_contributed(talks: List[dict]) -> str:
         if entries:
             parts.append("\\cvsubsection{%s}\n\n" % heading + _entries(entries))
             #send posters to new page
-            if talk_type == "contributed":
-                parts.append("\\newpage\n")
+            # if talk_type == "contributed":
+            #     parts.append("\\newpage\n")
     return "\n".join(parts)
 
 

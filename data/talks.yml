@@ -14,6 +14,13 @@
 # [text](url) as in Markdown. Plain & % # _ ^ and a lone $ are escaped for
 # LaTeX automatically. Quote a value that contains ": ".
 - type: invited
+  event: UZH Astrophysics group seminar
+  title: The LISA Global fit, EMRIs, and other nightmares
+  location: UZH, Zurich, Switzerland
+  date: November 2026
+  slides: https://asantini29.github.io/mytalks/decks/2026-11-zurich/index.html
+
+- type: invited
   event: De Tenebris ERC kick-off meeting
   title: Global fit, EMRIs, and other nightmares
   location: GRAPPA, Amsterdam, The Netherlands
@@ -28,13 +35,13 @@
   date: July 2026
 
 - type: invited
-  event: Observatoire de la Côte d'Azur
+  event: OCA Gravitational Physics group seminar
   title: Advancing LISA Global fit prototypes
   location: OCA, Nice, France
   date: May 2026
 
 - type: invited
-  event: ETH Zurich -- Gravitational Physics Group
+  event: ETH Zurich -- Gravitational Physics group
   title: Advancing LISA Global fit prototypes
   location: ETH, Zurich, Switzerland
   date: March 2026
