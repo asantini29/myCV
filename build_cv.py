@@ -72,7 +72,7 @@ def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     os.chdir(script_dir)
     
-    # Step 1: Talks, outreach and education sections from data/*.yml
+    # Step 1: Talks, outreach, education and software sections from data/*.yml
     print("--- Step 1: Generating CV sections from data/ ---")
     run_command(["python3", "generate_sections.py"])
 

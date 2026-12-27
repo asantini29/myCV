@@ -14,7 +14,7 @@ Template forked from https://github.com/posquit0/Awesome-CV.
 <!-- 
 ### Editing
 
-Talks, outreach and education live in `data/*.yml` (each file lists its fields
+Talks, outreach, education and software live in `data/*.yml` (each file lists its fields
 at the top). The matching `cv/cv-sections/*.tex` files are generated from them
 by `generate_sections.py`, which runs automatically in `build_cv.py` and in
 every latexmk / LaTeX Workshop build, so edit the YAML, not the `.tex`.

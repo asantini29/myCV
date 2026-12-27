@@ -14,6 +14,7 @@ from generate_sections import (  # noqa: E402
     render_education,
     render_invited,
     render_outreach,
+    render_software,
 )
 
 INVITED = {
@@ -88,6 +89,22 @@ EDUCATION = {
         }
     ],
 }
+SOFTWARE = [
+    {
+        "name": "Phentax",
+        "role": "author",
+        "summary": "JAX IMRPhenomTHM",
+        "repo": "https://github.com/asantini29/phentax",
+        "homepage": "https://phentax.org",
+    },
+    {
+        "name": "few",
+        "role": "contributor",
+        "summary": "EMRI waveforms",
+        "homepage": "https://bhptoolkit.org/FastEMRIWaveforms/",
+    },
+    {"name": "Cantuccio", "role": "author", "summary": "Corner plots"},
+]
 
 
 class LatexTextTest(unittest.TestCase):
@@ -211,6 +228,50 @@ class RenderTest(unittest.TestCase):
         self.assertIn("Long Night", render_outreach([dict(OUTREACH, website=False)]))
 
 
+class SoftwareTest(unittest.TestCase):
+    def test_grouped_by_role_author_first(self):
+        out = render_software(list(reversed(SOFTWARE)))
+        self.assertTrue(out.startswith("\\cvsection{Public Software}"))
+        self.assertLess(out.index("\\cvsubsection{Author}"), out.index("Cantuccio"))
+        self.assertLess(out.index("Phentax"), out.index("\\cvsubsection{Contributor}"))
+        self.assertLess(out.index("\\cvsubsection{Contributor}"), out.index("{few}"))
+        # Order within a group is the order in the file
+        self.assertLess(out.index("Cantuccio"), out.index("Phentax"))
+
+    def test_empty_role_has_no_subsection(self):
+        out = render_software([SOFTWARE[0]])
+        self.assertIn("\\cvsubsection{Author}", out)
+        self.assertNotIn("Contributor", out)
+
+    def test_no_software_renders_nothing(self):
+        self.assertEqual(render_software([]), "")
+
+    def test_entry_layout(self):
+        out = render_software([SOFTWARE[0]])
+        self.assertIn(
+            "\\cventry\n{Phentax}\n{\\emph{JAX IMRPhenomTHM}}\n"
+            "{\\href{https://github.com/asantini29/phentax}{github.com/asantini29/phentax}}\n{}\n{}\n",
+            out,
+        )
+
+    def test_homepage_used_without_repo(self):
+        out = render_software([SOFTWARE[1]])
+        self.assertIn(
+            "{\\href{https://bhptoolkit.org/FastEMRIWaveforms/}{bhptoolkit.org/FastEMRIWaveforms}}",
+            out,
+        )
+
+    def test_no_link(self):
+        self.assertIn("{\\emph{Corner plots}}\n{}\n", render_software([SOFTWARE[2]]))
+
+    def test_link_specials_escaped(self):
+        out = render_software([dict(SOFTWARE[2], repo="https://a.org/my_pkg#v%201")])
+        self.assertIn("{\\href{https://a.org/my_pkg\\#v\\%201}{a.org/my\\_pkg\\#v\\%201}}", out)
+
+    def test_website_flag_ignored_by_cv(self):
+        self.assertIn("Phentax", render_software([dict(SOFTWARE[0], website=False)]))
+
+
 class MainTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -241,6 +302,7 @@ class MainTest(unittest.TestCase):
             "    location: Potsdam\n    dates: 2023--present\n"
             "internships: []\ncourses: []\n",
         )
+        self.write("software.yml", "- name: P\n  role: author\n  summary: S\n")
 
     def test_bad_yaml_exits_nonzero_and_names_file(self):
         self.write_valid()
@@ -263,7 +325,25 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("invted", err.getvalue())
 
-    def test_writes_four_files_with_header(self):
+    def test_unknown_software_role_exits_nonzero(self):
+        self.write_valid()
+        self.write("software.yml", "- name: P\n  role: autor\n  summary: S\n")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code = main(data_dir=self.data, out_dir=self.out)
+        self.assertEqual(code, 1)
+        self.assertIn("software.yml", err.getvalue())
+        self.assertIn("autor", err.getvalue())
+        self.assertEqual(os.listdir(self.out), [])
+
+    def test_empty_software_file_is_fine(self):
+        self.write_valid()
+        self.write("software.yml", "# nothing yet\n")
+        self.assertEqual(main(data_dir=self.data, out_dir=self.out), 0)
+        with open(os.path.join(self.out, "software.tex"), encoding="utf-8") as f:
+            self.assertEqual(f.read().count("\n"), 1)  # just the header line
+
+    def test_writes_five_files_with_header(self):
         self.write_valid()
         self.assertEqual(main(data_dir=self.data, out_dir=self.out), 0)
         names = sorted(os.listdir(self.out))
@@ -274,6 +354,7 @@ class MainTest(unittest.TestCase):
                 "conferences.tex",
                 "education.tex",
                 "outreach.tex",
+                "software.tex",
             ],
         )
         for name in names:

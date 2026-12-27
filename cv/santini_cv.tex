@@ -52,6 +52,10 @@
 % \input{cv-sections/grants.tex}
 \clearpage
 \input{cv-sections/skills.tex}
+% Public software: full and short CV, dropped from the shortest
+\ifdefined\shortestcv\else
+  \input{cv-sections/software.tex}
+\fi
 
 %\newpage % Force a new page for looks
 %\newpage
@@ -66,9 +70,8 @@
   % \newpage
   \fi
   \input{cv-sections/publications.tex}
-  \ifdefined\shortcv\else
-    \newpage
-  \fi
+  % No \newpage before Outreach in the full CV: since Public Software was
+  % added, the publication list ends on page 4 and Outreach fits under it.
 \fi
 %
 \input{cv-sections/outreach.tex}

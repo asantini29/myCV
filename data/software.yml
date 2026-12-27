@@ -1,0 +1,66 @@
+# Public software, shown on the CV ("Public Software", full and short CV) and
+# on the website's Software page, grouped by role in the order listed.
+#
+# Each entry needs: name, role, summary
+#   role:    author | contributor   (one group each, author first; a group
+#            with no entries is left out) → software.tex
+#   summary: one line, printed on the CV under the name
+# Optional: description  (website: longer text shown instead of the summary)
+#           authors      (website only)
+#           repo         (code; the CV links to it under the name)
+#           homepage     (project page; the CV links to it when there is no repo)
+#           docs, paper  (website only: buttons under the entry)
+#           website      (false hides the entry on the website only)
+#
+# Text: $...$ for math and -- for dashes, as in LaTeX; **bold** and
+# [text](url) as in Markdown. Plain & % # _ ^ and a lone $ are escaped for
+# LaTeX automatically. Quote a value that contains ": ".
+
+- name: Phentax
+  role: author
+  summary: JAX implementation of the IMRPhenomTHM waveform model, GPU-accelerated and differentiable
+  authors: A. Santini, D. Bandopadhyay
+  repo: https://github.com/asantini29/phentax
+  docs: https://asantini29.github.io/phentax/
+  paper: https://arxiv.org/abs/2611.08596
+  description: >-
+    A JAX implementation of the IMRPhenomTHM waveform model, designed for efficient analysis of gravitational wave signals from binary black hole mergers. It natively supports GPU acceleration, automatic differentiation, and vectorization, making it suitable for high-performance computing applications in gravitational wave astronomy.
+
+- name: Cantuccio
+  role: author
+  summary: Publication-ready corner and violin plots that scale to many parameters
+  authors: A. Santini
+  repo: https://github.com/asantini29/cantuccio
+  docs: https://asantini29.github.io/cantuccio/
+  description: >-
+    A Python package for beautiful corner and violin plots, with a focus on publication-ready figures. Its interface is highly customizable, and it is designed to handle the scaling of labels, legends and ticks with the number of parameters, making it suitable for high-dimensional data visualization.
+
+- name: CudAkima
+  role: author
+  summary: Batched Akima-spline interpolation on GPUs, in Numba/CUDA
+  authors: A. Santini
+  repo: https://github.com/asantini29/CudAkima
+  docs: https://asantini29.github.io/CudAkima/index.html
+  paper: https://journals.aps.org/prd/abstract/10.1103/csx9-9trp
+  description: >-
+    A tool for parallel Akima splines interpolation on GPUs, implemented in numba/cuda. It is designed to efficiently handle batched interpolation tasks with different input sizes, making it suitable for applications in scientific computing and data analysis.
+
+- name: Eryn
+  role: contributor
+  summary: Transdimensional, parallel tempered MCMC sampler for Bayesian inference
+  authors: M. Katz, N. Karnesis, N. Korsakova
+  repo: https://github.com/lisa-analysis-tools/Eryn
+  docs: https://lisa-analysis-tools.github.io/Eryn/
+  paper: https://arxiv.org/abs/2303.02164
+  description: >-
+    A transdimensional, parallel tempered MCMC sampler for Bayesian inference, designed to efficiently explore complex, multi-modal posterior distributions in high-dimensional spaces.
+
+- name: lisa-analysis-tools
+  role: contributor
+  summary: Data analysis tools for the LISA mission
+  authors: M. Katz
+  repo: https://github.com/lisa-analysis-tools/lisa-analysis-tools
+  docs: https://lisa-analysis-tools.github.io/lisa-analysis-tools/
+  paper: null
+  description: >-
+    A collection of data analysis tools for the LISA mission, providing a framework on which to build a LISA global fit and other data analysis pipelines.
